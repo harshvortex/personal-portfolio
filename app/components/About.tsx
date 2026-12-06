@@ -7,7 +7,7 @@ const highlights = [
   {
     icon: Briefcase,
     title: "Professional Experience",
-    description: "2+ years building scalable web applications and delivering client solutions"
+    description: "Full Stack Developer (MERN) intern at Techiguru, completed August 2026 · Founder & CEO @ Codecyclon"
   },
   {
     icon: Award,
@@ -52,6 +52,11 @@ export default function About() {
                 My journey in tech has been driven by curiosity and a commitment to continuous learning.
                 I specialize in <span className="text-primary font-semibold">React, Next.js, and Python</span>,
                 building everything from responsive frontends to robust backend systems.
+              </p>
+              <p>
+                I completed a <span className="text-primary font-semibold">Full Stack Developer (MERN) internship at Techiguru</span>,
+                and I now run <span className="text-primary font-semibold">Codecyclon</span>, my software agency, as Founder and CEO —
+                building full-stack products, agentic AI integrations and cloud deployments.
               </p>
               <p>
                 When I'm not coding, you'll find me exploring new technologies, contributing to open source,
