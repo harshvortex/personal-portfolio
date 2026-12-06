@@ -4,50 +4,55 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion"
 import { ExternalLink, Github, Code2, Sparkles, ArrowRight } from "lucide-react"
 import { useRef, MouseEvent } from "react"
 
-const projects = [
+type Project = {
+  title: string
+  description: string
+  tech: string[]
+  image: string
+  github?: string
+  live?: string
+  featured: boolean
+  gradient: string
+}
+
+const projects: Project[] = [
   {
-    title: "AI Engineer",
-    description: "Advanced AI-powered engineering tools and utilities. A Python-based project exploring machine learning and artificial intelligence applications.",
-    tech: ["Python", "AI/ML", "Engineering"],
-    image: "https://images.unsplash.com/photo-1677442d019cecf8e5004e3f392f34d77a3480fbb?w=800&h=600&fit=crop",
-    github: "https://github.com/harshvortex/ai_engineer",
-    live: "https://github.com/harshvortex/ai_engineer",
+    title: "RoomPartner",
+    description: "Broker-free platform to find a compatible room partner and a room, plus household rentals. Live in production with real email sign-in and a Supabase database — no middleman, no broker fees.",
+    tech: ["Next.js", "Supabase", "TypeScript"],
+    image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
+    github: "https://github.com/harshvortex/roompartner",
+    live: "https://roompartner-one.vercel.app",
     featured: true,
-    gradient: "from-purple-500 to-pink-500"
+    gradient: "from-indigo-500 to-violet-500"
   },
   {
-    title: "AndroIDE Pro",
-    description: "Professional Android IDE development toolkit built with Kotlin. A comprehensive IDE solution for Android development with advanced features.",
-    tech: ["Kotlin", "Android", "IDE"],
-    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=600&fit=crop",
-    github: "https://github.com/harshvortex/AndroIDE_pro",
-    live: "https://github.com/harshvortex/AndroIDE_pro",
+    title: "Real-Time Delivery Tracking & Order Management",
+    description: "Real-time delivery tracking and order management system (college project). Role-based Customer, Rider and Admin workspaces with live order tracking over WebSocket.",
+    tech: ["Spring Boot", "Java 17", "React", "MySQL", "WebSocket"],
+    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&h=600&fit=crop",
     featured: true,
-    gradient: "from-blue-500 to-cyan-500"
+    gradient: "from-sky-500 to-blue-600"
   },
   {
-    title: "Cab Booking App",
-    description: "Full-featured cab booking application built with Dart and Flutter. Seamless ride-sharing experience with real-time tracking and payments.",
-    tech: ["Dart", "Flutter", "Mobile"],
-    image: "https://images.unsplash.com/photo-1569163139394-de4798aa62b7?w=800&h=600&fit=crop",
-    github: "https://github.com/harshvortex/Cab-Booking-App",
-    live: "https://codecyclon.vercel.app",
+    title: "EduScheduler",
+    description: "AI-driven institutional timetabling engine — SIH 2025 internal rank #4. Automates complex scheduling across faculties, rooms and time slots.",
+    tech: ["Python", "LangChain", "Next.js", "PostgreSQL", "Docker"],
+    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=600&fit=crop",
     featured: true,
-    gradient: "from-yellow-500 to-orange-500"
+    gradient: "from-emerald-500 to-teal-500"
   },
   {
-    title: "Dynamic Website",
-    description: "Dynamic web application with MongoDB Atlas integration and Flask backend. Deployed on Render with full database management capabilities.",
-    tech: ["Flask", "MongoDB", "Python"],
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop",
-    github: "https://github.com/harshvortex/dynamicwebsite",
-    live: "https://github.com/harshvortex/dynamicwebsite",
+    title: "Flipkart MERN Clone",
+    description: "Furnished Flipkart clone built with the MERN stack — a working storefront with cart, orders and reviews, plus demo payments via COD, UPI and test-mode card.",
+    tech: ["React", "Redux", "Express", "MongoDB"],
+    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop",
     featured: false,
-    gradient: "from-green-500 to-emerald-500"
+    gradient: "from-amber-500 to-orange-500"
   }
 ]
 
-function ProjectCard({ project, index }: { project: typeof projects[0], index: number }) {
+function ProjectCard({ project, index }: { project: Project, index: number }) {
   const cardRef = useRef<HTMLDivElement>(null)
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
@@ -159,44 +164,50 @@ function ProjectCard({ project, index }: { project: typeof projects[0], index: n
           transition={{ duration: 0.7 }}
         />
 
-        {/* Interactive hover overlay */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileHover={{ opacity: 1 }}
-          transition={{ duration: 0.3 }}
-          className="absolute inset-0 flex flex-col items-center justify-center gap-6 bg-black/60 backdrop-blur-sm"
-        >
+        {/* Interactive hover overlay — only when the project has links */}
+        {(project.github || project.live) && (
           <motion.div
-            initial={{ scale: 0, y: 20 }}
-            whileHover={{ scale: 1, y: 0 }}
-            transition={{ delay: 0.1, type: "spring", stiffness: 200 }}
-            className="text-center"
+            initial={{ opacity: 0 }}
+            whileHover={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+            className="absolute inset-0 flex flex-col items-center justify-center gap-6 bg-black/60 backdrop-blur-sm"
           >
-            <p className="text-white font-semibold mb-4 text-lg">View Project</p>
-            <div className="flex gap-4">
-              <motion.a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.15, y: -5, boxShadow: "0 10px 25px rgba(34, 197, 94, 0.4)" }}
-                whileTap={{ scale: 0.9 }}
-                className="p-4 rounded-full bg-gradient-to-br from-primary to-primary/80 text-white shadow-xl transition-all hover:shadow-2xl"
-              >
-                <Github className="w-6 h-6" />
-              </motion.a>
-              <motion.a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.15, y: -5, boxShadow: "0 10px 25px rgba(34, 197, 94, 0.4)" }}
-                whileTap={{ scale: 0.9 }}
-                className="p-4 rounded-full bg-gradient-to-br from-accent to-accent/80 text-white shadow-xl transition-all hover:shadow-2xl"
-              >
-                <ExternalLink className="w-6 h-6" />
-              </motion.a>
-            </div>
+            <motion.div
+              initial={{ scale: 0, y: 20 }}
+              whileHover={{ scale: 1, y: 0 }}
+              transition={{ delay: 0.1, type: "spring", stiffness: 200 }}
+              className="text-center"
+            >
+              <p className="text-white font-semibold mb-4 text-lg">View Project</p>
+              <div className="flex gap-4">
+                {project.github && (
+                  <motion.a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.15, y: -5, boxShadow: "0 10px 25px rgba(34, 197, 94, 0.4)" }}
+                    whileTap={{ scale: 0.9 }}
+                    className="p-4 rounded-full bg-gradient-to-br from-primary to-primary/80 text-white shadow-xl transition-all hover:shadow-2xl"
+                  >
+                    <Github className="w-6 h-6" />
+                  </motion.a>
+                )}
+                {project.live && (
+                  <motion.a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.15, y: -5, boxShadow: "0 10px 25px rgba(34, 197, 94, 0.4)" }}
+                    whileTap={{ scale: 0.9 }}
+                    className="p-4 rounded-full bg-gradient-to-br from-accent to-accent/80 text-white shadow-xl transition-all hover:shadow-2xl"
+                  >
+                    <ExternalLink className="w-6 h-6" />
+                  </motion.a>
+                )}
+              </div>
+            </motion.div>
           </motion.div>
-        </motion.div>
+        )}
       </div>
 
       {/* Content with cinematic styling */}
