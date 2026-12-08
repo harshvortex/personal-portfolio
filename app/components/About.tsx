@@ -7,7 +7,7 @@ const highlights = [
   {
     icon: Briefcase,
     title: "Professional Experience",
-    description: "Full Stack Developer (MERN) intern at Techiguru, completed August 2026 · Founder & CEO @ Codecyclon"
+    description: "Full Stack Developer (MERN) intern at Techiguru, completed August 2026 · Founder & CEO @ Codewode"
   },
   {
     icon: Award,
@@ -55,7 +55,7 @@ export default function About() {
               </p>
               <p>
                 I completed a <span className="text-primary font-semibold">Full Stack Developer (MERN) internship at Techiguru</span>,
-                and I now run <span className="text-primary font-semibold">Codecyclon</span>, my software agency, as Founder and CEO —
+                and I now run <span className="text-primary font-semibold">Codewode</span>, my software agency, as Founder and CEO —
                 building full-stack products, agentic AI integrations and cloud deployments.
               </p>
               <p>
